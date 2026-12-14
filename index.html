@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品牌舆情简报 · 第 5 期（2026-12-14）</title>
+<style>
+  :root{
+    --ink:#3d3423; --brand:#8a6a2a; --brand2:#a67c2e; --accent:#c9a24b;
+    --pos:#2e7d5b; --neg:#c0392b; --neu:#8a6d3b; --mix:#7d5ba6;
+    --bg:#faf6ec; --card:#ffffff; --line:#e9dcc0; --muted:#7a6a4a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7;}
+  .wrap{max-width:980px; margin:0 auto; padding:0 18px 60px;}
+
+  .hero{background:linear-gradient(135deg,#5c4416 0%,#8a6a2a 55%,#c9a24b 100%); color:#fff; padding:40px 18px 30px; border-radius:0 0 18px 18px;}
+  .hero .brand{font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:2px; color:#f0e0b0; margin-bottom:10px;}
+  .hero h1{font-size:30px; font-weight:700; letter-spacing:1px;}
+  .hero .sub{font-size:14px; color:#f7ecd0; margin-top:6px; letter-spacing:1px;}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .pill{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); color:#fbf3d9; border-radius:20px; padding:4px 12px; font-size:12px;}
+  .pill a{color:#fff; text-decoration:underline;}
+
+  section{margin-top:26px;}
+  .sec-title{display:flex; align-items:center; gap:10px; font-size:19px; font-weight:700; color:var(--brand); margin-bottom:12px;}
+  .sec-title .no{background:var(--brand); color:#fff; width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; box-shadow:0 1px 3px rgba(15,76,92,.06);}
+
+  .findings{display:flex; flex-direction:column; gap:10px;}
+  .finding{display:flex; gap:12px; align-items:flex-start; padding:10px 12px; background:#fdf9ee; border-left:4px solid var(--accent); border-radius:6px; font-size:14px;}
+  .finding b{color:var(--brand); white-space:nowrap;}
+  .finding.risk{border-left-color:var(--neg);}
+  .finding.pos{border-left-color:var(--pos);}
+
+  .card{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table{width:100%; min-width:720px; border-collapse:collapse; font-size:13px; margin-top:6px;}
+  th,td{border:1px solid var(--line); padding:8px 9px; text-align:left; vertical-align:top;}
+  @media (max-width:640px){
+    th,td{padding:6px 6px; font-size:12px;}
+    .hero h1{font-size:22px;}
+    .wrap{padding:0 10px 40px;}
+    .finding{font-size:13px;}
+    .finding b{white-space:normal;}
+  }
+  th{background:#f5ecd6; color:var(--brand); font-weight:600; white-space:nowrap;}
+  .bar{height:10px; background:#efe4c9; border-radius:5px; overflow:hidden; min-width:70px;}
+  .bar i{display:block; height:100%; background:linear-gradient(90deg,#d4af37,#b8860b);}
+  .tag{display:inline-block; padding:1px 8px; border-radius:12px; font-size:12px; white-space:nowrap;}
+  .t-neg{background:#fbeceb; color:var(--neg); border:1px solid #ecc7c2;}
+  .t-mix{background:#f1ecf7; color:var(--mix); border:1px solid #d9ccee;}
+  .t-pos{background:#eaf5ef; color:var(--pos); border:1px solid #c4e2d1;}
+  .t-neu{background:#faf3e4; color:var(--neu); border:1px solid #ecd9ae;}
+  .delta{font-size:12px; color:var(--muted); white-space:nowrap;}
+  .delta.up{color:var(--pos);}
+  .delta.down{color:var(--neg);}
+
+  details{border:1px solid var(--line); border-radius:10px; margin-bottom:10px; background:#fff; overflow:hidden;}
+  summary{cursor:pointer; padding:12px 16px; font-size:15px; font-weight:600; color:var(--ink); background:#fffdf6; list-style:none; display:flex; align-items:center; gap:10px;}
+  summary::-webkit-details-marker{display:none;}
+  summary .chev{color:var(--accent); font-size:12px; transition:.2s;}
+  details[open] summary .chev{transform:rotate(90deg);}
+  summary .meta{font-size:12px; font-weight:400; color:var(--muted); margin-left:auto; white-space:nowrap;}
+  .det{padding:4px 18px 16px; font-size:14px;}
+  .det h4{color:var(--brand2); font-size:14px; margin:10px 0 4px;}
+  .det ul{padding-left:20px; margin:4px 0;}
+  .det li{margin:3px 0;}
+  .src{color:var(--brand2); font-size:12px; word-break:break-all;}
+  .kpi-row{display:flex; flex-wrap:wrap; gap:14px; margin:8px 0;}
+  .kpi{flex:1; min-width:150px; background:#fbf5e2; border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:13px;}
+  .kpi b{display:block; color:var(--brand); font-size:16px;}
+  .past{display:inline-block; background:#f6efe0; border:1px dashed var(--accent); color:var(--brand); border-radius:6px; padding:0 6px; font-size:12px; margin-left:4px;}
+  .past a{color:var(--brand);}
+
+  .cat-grid{display:flex; flex-wrap:wrap; gap:14px;}
+  .cat{flex:1; min-width:250px; border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:#fff;}
+  .cat h4{color:var(--brand); font-size:14px; margin-bottom:6px;}
+
+  .foot{margin-top:34px; padding-top:16px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:12px; letter-spacing:1px; font-family:Arial,Helvetica,sans-serif;}
+  .note{font-size:12px; color:var(--muted); margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap" style="padding-bottom:0;">
+    <div class="brand">VD FIT 产品团队</div>
+    <h1>品牌舆情简报 · 第 5 期</h1>
+    <div class="sub">Brand Reputation &amp; Sentiment Review</div>
+    <div class="pills">
+      <span class="pill">期次：第 5 期</span>
+      <span class="pill">时间：2026-12-14</span>
+      <span class="pill">监测窗口：2026-12-01 至 2026-12-14（近 14 天）</span>
+      <span class="pill">监测品牌：20 家</span>
+      <span class="pill">往期：<a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期 · 2026-11-30</a></span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="sec-title"><span class="no">01</span>执行摘要 · 本期最重要发现</div>
+    <div class="card findings">
+      <div class="finding risk"><b>投诉从"新增"转入"卡住"</b><span>初普 11 月三条投诉（延迟发货、6999 元金刻刀底座拒补购、发热异常被判正常）至 12-14 仍标注"处理中"，满一个月零进展；SKG 11 月四起中仅"腰部按伤"一条在 12-09 走完"受理—方案—确认完成"，另三起未闭环。回复率与解决率在本期出现明显分离。</span></div>
+      <div class="finding pos"><b>雅萌把"抗衰"推进到方法学</b><span>12-01 发布"三层面部下垂分析仪"研发成果，把外观相同的下垂按真皮、脂肪、肌肉三层归因并可视化。这不是新品上市，而是判别标准的对外输出；叠加双12 京东美容仪品牌榜第一，本期正面强度最高。</span></div>
+      <div class="finding"><b>金茉开放耗材口径</b><span>12-11 上线水光仪通用舱，宣称适配主流合规非交联水光原液、一舱双版本（清爽/浓稠），把此前的封闭耗材改为开放适配。同期淘宝出现规模化"出租/免押租"链接，高端机的二级租赁已成常态。</span></div>
+      <div class="finding"><b>品类出现"规模涨、注意力退"</b><span>韩国 12-11 数据：家用美容仪 1—9 月出口 1.7281 亿美元、同比 +45.2%，九个月超去年全年，Q3 单季 +72.5%；但 12-12 数据显示主要品牌 Naver 搜索指数同比腰斩（AGE-R −48.8%、Dual Sonic −48.6%），APR 设备收入占比由 2024 年 43.3% 降至今年 Q3 的 15.4%。</span></div>
+      <div class="finding"><b>授权链失守成共性风险</b><span>本期同时出现三类问题：Ulike 京东发英版机（国内无官方售后）；极萌、金茉淘宝涌现"非新品优"官翻链接；CLUSTER 分销价低至 43.34 元、与官方 369 元差 8 倍。BAFX 反向动作——首次以 G300 套装进入京东体系。</span></div>
+      <div class="finding"><b>对标口径</b><span>OMR 欧美然 12-14 公开品牌档案：2025 年全渠道 132 万单、抖音 EMS 美塑仪类目 TOP1、累计用户 200 万+，全燃美塑仪占整体销量 98%；SGS 广州 28 天实测腰围 −1.17%、大腿围 −3.66%。本期将其列为功效叙事的参照样本。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="no">02</span>品牌总览（近 14 天）</div>
+    <div class="card">
+      <table>
+        <tr><th>品牌</th><th>相对声量*</th><th>情感倾向</th><th>本期核心议题</th><th>较第 4 期</th></tr>
+        <tr><td><b>极萌 Jmoon</b></td><td><div class="bar"><i style="width:86%"></i></div>高</td><td><span class="tag t-pos">正面为主</span></td><td>双12 京东榜 TOP2 + 官翻链接泛滥</td><td class="delta">持平</td></tr>
+        <tr><td><b>雅萌 YA-MAN</b></td><td><div class="bar"><i style="width:85%"></i></div>高</td><td><span class="tag t-pos">正面为主</span></td><td>三层面下垂分析仪 + 双12 榜第一</td><td class="delta up">↑ 上行</td></tr>
+        <tr><td><b>金茉 GEMO</b></td><td><div class="bar"><i style="width:82%"></i></div>高</td><td><span class="tag t-pos">正面为主</span></td><td>水光通用舱开放耗材 + 租赁化</td><td class="delta">持平</td></tr>
+        <tr><td><b>SKG</b></td><td><div class="bar"><i style="width:76%"></i></div>高</td><td><span class="tag t-neg">负面为主</span></td><td>一条结案、三条挂账，解决率低</td><td class="delta up">↑ 略缓</td></tr>
+        <tr><td><b>Ulike</b></td><td><div class="bar"><i style="width:74%"></i></div>高</td><td><span class="tag t-mix">正负交织</span></td><td>皮肤反应 + 英版机无售后</td><td class="delta down">↓ 恶化</td></tr>
+        <tr><td><b>AMIRO 觅光</b></td><td><div class="bar"><i style="width:66%"></i></div>中高</td><td><span class="tag t-mix">正负交织</span></td><td>拆封扣款争议 + 直播低价</td><td class="delta down">↓ 恶化</td></tr>
+        <tr><td><b>初普 TriPollar</b></td><td><div class="bar"><i style="width:64%"></i></div>中高</td><td><span class="tag t-neg">负面为主</span></td><td>三条投诉一个月无进展</td><td class="delta down">↓ 恶化</td></tr>
+        <tr><td><b>OMR 欧美然</b></td><td><div class="bar"><i style="width:60%"></i></div>中</td><td><span class="tag t-pos">正面为主</span></td><td>品牌档案 + SGS 实测口径公开</td><td class="delta up">↑ 上行</td></tr>
+        <tr><td><b>SEAYEO 昔又</b></td><td><div class="bar"><i style="width:56%"></i></div>中</td><td><span class="tag t-pos">正面为主</span></td><td>双12 京东榜 TOP6 维持</td><td class="delta">持平</td></tr>
+        <tr><td><b>VD FIT</b></td><td><div class="bar"><i style="width:52%"></i></div>中</td><td><span class="tag t-neu">中性偏正</span></td><td>EMS 腰带 679 元 2000+ 人付款</td><td class="delta up">↑ 略升</td></tr>
+        <tr><td><b>BAFX 本燃</b></td><td><div class="bar"><i style="width:50%"></i></div>中</td><td><span class="tag t-neu">中性偏正</span></td><td>G300 套装进京东，渠道升级</td><td class="delta up">↑ 略升</td></tr>
+        <tr><td><b>JOVS 骄予时</b></td><td><div class="bar"><i style="width:46%"></i></div>中低</td><td><span class="tag t-neu">中性</span></td><td>海外圣诞最高 55% 折</td><td class="delta down">↓ 略降</td></tr>
+        <tr><td><b>飞利浦</b></td><td><div class="bar"><i style="width:44%"></i></div>中低</td><td><span class="tag t-neu">中性</span></td><td>VisaCare 微晶线维持，无新事件</td><td class="delta down">↓ 回落</td></tr>
+        <tr><td><b>CLUSTER</b></td><td><div class="bar"><i style="width:42%"></i></div>中低</td><td><span class="tag t-neu">中性</span></td><td>E9 分体款上新，分销价差 8 倍</td><td class="delta">持平</td></tr>
+        <tr><td><b>伯奢 BOXURY</b></td><td><div class="bar"><i style="width:38%"></i></div>中低</td><td><span class="tag t-neu">中性</span></td><td>ZOL 热榜仍居首，无新事件</td><td class="delta">持平</td></tr>
+        <tr><td><b>NuFACE</b></td><td><div class="bar"><i style="width:36%"></i></div>中低</td><td><span class="tag t-neu">中性</span></td><td>仅海外二手流通，国内静默</td><td class="delta down">↓ 回落</td></tr>
+        <tr><td><b>蓝宝 BLAUPUNKT</b></td><td><div class="bar"><i style="width:32%"></i></div>低</td><td><span class="tag t-neu">中性</span></td><td>按摩线维持，无新增</td><td class="delta">持平</td></tr>
+        <tr><td><b>名塑</b></td><td><div class="bar"><i style="width:28%"></i></div>低</td><td><span class="tag t-neu">中性</span></td><td>窗口内无新增公开信息</td><td class="delta down">↓ 回落</td></tr>
+        <tr><td><b>科施佳 QuasarMD</b></td><td><div class="bar"><i style="width:26%"></i></div>低</td><td><span class="tag t-neu">中性</span></td><td>榜单外无明显信号</td><td class="delta down">↓ 回落</td></tr>
+        <tr><td><b>索朗特 SOLLOATE</b></td><td><div class="bar"><i style="width:22%"></i></div>低</td><td><span class="tag t-neu">中性</span></td><td>窗口内无新增公开信息</td><td class="delta">持平</td></tr>
+      </table>
+      <div class="note">* 相对声量为示意性分级，基于本期公开检索的命中量与来源性质综合判断，非精确统计。「较第 4 期」仅反映本期可观察到的变化方向。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="no">03</span>品牌分述（按声量重点展开）</div>
+
+    <details>
+      <summary><span class="chev">▶</span>极萌 Jmoon<span class="meta">正面为主 · 高 · 本期 3 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>双12（12-14 京东时点）：美容仪家用品牌榜 TOP2，主推品为冰负压水光仪 2 代。价格矩阵：黄金微雕 3247.85 元（含国补）、胶原炮 2039 元、大熨斗 899 元、水光 2 代 2549 元、水光套装 3999 元，多数需 88VIP 门槛。</li>
+          <li>淘宝端出现大量标注"非新品优"的二手与官翻链接：黄金炮 Max 2668 元、大熨斗 Max 1629—1748 元、透皮胶原光三代 1949 元、超声炮 1826 元，与官方新品价差约 30%—50%，形成事实上的第二价格体系。</li>
+          <li>12-12 淘宝内容场以"男士抗老刚需"切入推黄金微雕射频仪，属场景扩展尝试，未见品牌层面新闻或新品发布。</li>
+          <li>连续 4 年三平台第一、11 月连续直播背书见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://www.jd.com/phb/737a6db203d841ea2cd.html">京东 · 美容仪家用品牌排行榜（12-14 时点）</a> — TOP2 与主推品</li>
+          <li><a href="https://zhekou.manmanbuy.com/m/tag/rilimeirongyi">慢慢买 · 12-13 价格快照</a> — 黄金微雕 3247.85、胶原炮 2039、大熨斗 899、水光 2 代 2549</li>
+          <li><a href="https://guangtao.taobao.com/topic-196742254.html">淘宝逛一逛 · 12-12</a> — 官翻"非新品优"链接与价差</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>雅萌 YA-MAN<span class="meta">正面为主 · 高 · 本期 4 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>12-01：官网发布"三层面部下垂分析仪"研发成果——认为外观相同的面部下垂，成因可分别落在真皮、脂肪、肌肉三层，据此建立可视化判别方法。属研发与标准输出，非消费品上市。</li>
+          <li>双12：京东美容仪家用品牌榜 TOP1，主推超光面罩（免手持、10 分钟）；闪修仪 Pro 到手 2599 元、6 期免息、PLUS 再减 250 元。</li>
+          <li>12-07：官网披露 10-30 在上海翠湖天地举办万圣节主题活动（补录，非本期举办）。</li>
+          <li>12-10：官网公告 12-09 川崎市首都高速湾岸线车辆火灾事故导致部分包裹配送延迟；年内 SALE 持续至 12-25，标注最高约 86% 折扣（以 5 件装压力裤折算）。</li>
+          <li>11-26 美国 Beauty Innovation Awards 获奖已于第 4 期详报。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://www.ya-man.co.jp/en/news/">YA-MAN 英文官网 NEWS（12-01、12-07 条目）</a> — 三层面分析仪、上海活动</li>
+          <li><a href="https://www.jd.com/phb/737a6db203d841ea2cd.html">京东 · 美容仪家用品牌排行榜（12-14 时点）</a> — TOP1 与主推品</li>
+          <li><a href="https://www.jd.com/chanpin/649072.html">京东 · 提拉紧致美容仪类目页</a> — 闪修仪 Pro 2599 元、6 期免息</li>
+          <li><a href="https://ya-man.com">ヤーマン官方通贩（12-10 公告）</a> — 物流延迟与年内 SALE 档期</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>金茉 GEMO<span class="meta">正面为主 · 高 · 本期 3 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>12-11：水光仪通用舱正式上线——宣称适配主流"合规非交联水光原液"，一舱双版本（清爽版对应轻薄液体、浓稠版对应挂壁原液），配套双控纳米微粒技术均匀出液。这是把封闭耗材体系改为开放适配，直接影响复购结构与第三方料体合作空间。</li>
+          <li>12-03、12-07、12-09 连续三条达人内容：时尚博主 EdwardChiang 以"科技配饰"定位眼综合仪、演员陈德容讲 4 通路胶原重组、演员何宣林讲 AI 识别眼周。传播重心从参数转向佩戴场景与明星同款。</li>
+          <li>双12：京东美容仪家用品牌榜 TOP3；4R 胶原机 6794.13 元（直降 1100，含 6 个月胶原礼盒）、粉光机 4992.13 元、W10 复配水光炮 4393.45 元（含国补，需 PLUS）。</li>
+          <li>淘宝端出现成规模"出租/免押出租"链接（4R 胶原机、G20E、AI 智能眼综合仪、W10），高端机的第三方租赁已从个例变为常态。</li>
+          <li>11-27 代言人与英诺、嗨体合作见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://www.sina.cn/media/7795948158">GEMO 金茉官方微博页（更新至 12-11）</a> — 通用舱上线、三条达人内容</li>
+          <li><a href="https://zhekou.manmanbuy.com/m/tag/rilimeirongyi">慢慢买 · 12-13 价格快照</a> — 4R 6794.13、粉光机 4992.13、W10 4393.45</li>
+          <li><a href="https://mobile-phone.taobao.com/chanpin/39f9321416895618c4832566d3cd9861.html">淘宝 · 金茉类目页（12-13 更新）</a> — 出租/租赁链接与二手价</li>
+          <li><a href="https://www.jd.com/phb/737a6db203d841ea2cd.html">京东 · 美容仪家用品牌排行榜（12-14 时点）</a> — TOP3</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>SKG<span class="meta">负面为主 · 高 · 本期 3 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>11-16"腰部按伤"投诉出现完整闭环：11-16 商家受理 → 11-18 首次回复 → 11-27 申请完成 → 12-01 再次回复 → 12-09 用户"确认完成"并给出评价，历时 23 天（据平台记录）。这是 11 月四起投诉中唯一结案的一条。</li>
+          <li>另三起未见闭环：11-19 腰靠返修后仍有异响且门店拒退、11-13 二代充三代、11-12 G7Ultra 有使用痕迹仅赔 15%，页面状态未更新。</li>
+          <li>12-11 黑猫"质量差无售后"专题页持续收录同类投诉；9-07 一起拼多多脉冲功能衰减投诉（5 月购、7 月反映、9 月需满档才有感觉）仍处挂账状态，商家曾提出 20 元、45 元补偿方案被拒。</li>
+          <li>11 月四起投诉详情见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://tousu.sina.cn/complaint/view/17402951350/">黑猫投诉 · 17402951350（12-09 确认完成）</a> — 按伤投诉完整时间线与结案状态</li>
+          <li><a href="https://gd.tousu.sina.cn/company/view/?couid=2154702792">黑猫投诉 · SKG 品牌页</a> — 三起未结案投诉状态</li>
+          <li><a href="https://tousu.sina.cn/complaint/union_index?keyword=%E8%B4%A8%E9%87%8F%E5%B7%AE%E6%97%A0%E5%94%AE%E5%90%8E&sn=17386454657&type=2">黑猫投诉 · 质量差无售后专题（12-11）</a> — 9-07 脉冲衰减投诉原文</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>Ulike<span class="meta">正负交织 · 高 · 本期 3 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>12-06：8 月 5 日拼多多购入脱毛仪，按官方说明坚持使用后出现严重蜕皮；商家以超过七天为由拒绝退货，用户主张皮肤反应需周期才能显现。12-07 该投诉显示"确认完成"并附评价（据投诉人自述）。</li>
+          <li>12-08：11-11 京东购入 Ulike 脱毛仪，详情页标称含"洁净舱 + 电刮刀"配件，开箱缺件；且商品为英版——国内不支持官方售后、插头制式不适用，页面未标明。商家拒补发且已读不回，平台提出 100 元补偿，用户称配件市价远超该金额。</li>
+          <li>双12：童颜超光炮 2983 元（含光子面罩 + 胶原泵，需 88VIP）。</li>
+          <li>11-05 漏电、11-20 京东第三方假货见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://tousu.sina.cn/complaint/view/17403356221">黑猫投诉 · 17403356221（12-06 至 12-07）</a> — 蜕皮投诉与结案评价</li>
+          <li><a href="https://tousu.sina.cn/complaint/view/17403386163">黑猫投诉 · 17403386163（12-08）</a> — 英版缺件与平台 100 元方案</li>
+          <li><a href="https://hainan.tousu.sina.cn/company/view/?couid=5059593785">黑猫投诉 · Ulike 品牌页</a> — 品牌投诉聚合</li>
+          <li><a href="https://zhekou.manmanbuy.com/m/tag/rilimeirongyi">慢慢买 · 12-13 价格快照</a> — 童颜超光炮 2983 元</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>AMIRO 觅光<span class="meta">正负交织 · 中高 · 本期 3 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>12-04：11-26 于微信店铺购入锦昱大排灯，到货拆封查看后认为不适合，申请退货退款；客服以"已拆封"为由扣款 69 元，用户要求全额退款（据投诉人自述）。</li>
+          <li>10-29 一起"无售后"投诉（找不到订单即无维修渠道）因商家 30 日内未再处理，12-04 被系统自动置为"已完成"——属超时自动结案，非协商达成。</li>
+          <li>双12：京东美容仪家用品牌榜 TOP6；李佳琦直播间光疗面罩标价 2099 元、到手 1299 元（需详情页领 400 元券）；超声蛋 1687 元。</li>
+          <li>11-25 赠品与退款争议见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://sc.tousu.sina.com.cn/company/view/?couid=5822056409">黑猫投诉 · 觅光品牌页（更新至 12-04）</a> — 拆封扣 69 元投诉</li>
+          <li><a href="https://tousu.sina.cn/complaint/view/17402574515/">黑猫投诉 · 17402574515（12-04 自动完成）</a> — 超时结案记录</li>
+          <li><a href="https://guangtao.taobao.com/topic-196742254.html">淘宝逛一逛 · 12-12</a> — 李佳琦直播 2099/1299 元与 400 元券</li>
+          <li><a href="https://www.jd.com/phb/737a6db203d841ea2cd.html">京东 · 美容仪家用品牌排行榜（12-14 时点）</a> — TOP6</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>初普 TriPollar<span class="meta">负面为主 · 中高 · 本期 2 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>11 月三条投诉至 12-14 仍全部标注"处理中"：11-12 京东自营标"现货""明日达"实际延迟 8 天发货；11-13 6999 元金刻刀遗失底座、商家拒任何付费补购；11-13 发热异常送检被判"正常"。三起满一个月零进展。</li>
+          <li>双12：京东美容仪两个榜单位次分别为 TOP4 与 TOP7（榜单口径不同），主推美眼仪与 V 脸仪紫矿，均挂"院线同源""黄圣依同款"标签。</li>
+          <li>召回未触达争议见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://jiangsu.tousu.sina.com.cn/company/view/?couid=5605582816">黑猫投诉 · TriPollar 初普品牌页</a> — 三条"处理中"状态与原文</li>
+          <li><a href="https://www.jd.com/phb/737a6db203d841ea2cd.html">京东 · 美容仪家用品牌排行榜（12-14 时点）</a> — TOP4</li>
+          <li><a href="https://www.jd.com/chanpin/649072.html">京东 · 提拉紧致美容仪类目页</a> — V 脸仪紫矿在售口径</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>OMR 欧美然<span class="meta">正面为主 · 中 · 本期 3 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>12-14 尚普咨询公开品牌档案：2019 年创立于成都，2025 年全渠道销量 132 万单、抖音 EMS 美塑仪类目 TOP1、累计用户超 200 万；全燃美塑仪占整体销量 98%，单品依赖度极高。S9 PRO 光耀版 2026-02-07 上市，极光 T10 定价 499—529 元。</li>
+          <li>功效口径：SGS 通标广州分公司 28 天真人实测（S9 PRO 光耀版及配套），腹部皮肤弹性 R7 值 +6.59%、紧致度 F4 值 +24.01%、腰围 −1.17%、大腿围 −3.66%。资质含 CCC、FCC、CE，持第二类医疗器械经营备案，PICC 承保，4 项外观专利、22 个国内商标、10 个国际商标。</li>
+          <li>表述克制：功能长期限定在"肌肉激活、舒缓放松、体态塑形"，并单列禁忌人群（孕妇、植入式电子设备、心脏病、癫痫、皮肤破损等）——为本期名单中唯一在对外内容里单列禁忌人群说明的品牌。</li>
+          <li>价格体系混乱：官方 1899 元（T10 五色光大排灯）与 S9 PRO 光耀版 289 元、405.6 元、434.5 元、1268.2 元多价并存，另有 179—246 元分销链接。</li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://survey.shangpu-china.com/brand-archive/omr/">尚普咨询 · OMR 欧美然品牌档案（12-14）</a> — 销量、产品矩阵、规格与价格</li>
+          <li><a href="https://news.sohu.com/a/1102711084_122994177">搜狐 · 11-17</a> — SGS 28 天实测数据、资质清单、四类人群与禁忌说明</li>
+          <li><a href="https://jp.world.taobao.com/product/%E6%AC%A7%E7%BE%8E%E7%84%B6%E7%BE%8E%E5%A1%91%E4%BB%AA.htm">淘宝 · 欧美然类目页</a> — 1899 元与多档价格并存</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>SEAYEO 昔又<span class="meta">正面为主 · 中 · 本期 1 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>双12：京东美容仪家用品牌榜 TOP6，主推大排灯 Max；品牌未推新品，延续 11 月天猫 TOP2 后的货架惯性。</li>
+          <li>11-18 天猫美容仪品牌榜 TOP2 见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://www.jd.com/phb/737997528c5ba542220.html">京东 · 美容仪品牌排行榜（12-14 时点）</a> — TOP6 与主推品</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>VD FIT<span class="meta">中性偏正 · 中 · 本期 2 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>淘宝旗舰店：全燃美塑仪 679 元、2000+ 人付款，为本期名单内 EMS 腰带单链接付款数最高；玻尿酸精华 99 元、200+ 人付款；另见"大曼专属"全燃红蓝光 249 元（25 人付款）达人专属链接与 38 人付款的辅助链接。</li>
+          <li>渠道侧：什么值得买出现 679 元同款条目（38 人付款），导购站已有收录，属价格型流量入口。</li>
+          <li>本期无新增投诉、无官方新闻或奖项；产品线以 VD17 PRO MAX 与 VF6.0 维持。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://mobile-phone.taobao.com/chanpin/ee98374a147f726da39cca65a0bfff4665bf2b5d3e06535fab4475bd175b9d1a.html">淘宝 · EMS 减肥微电流腰带类目页（12-14 更新）</a> — 679 元 2000+ 付款、99 元精华 200+ 付款、249 元达人链接</li>
+          <li><a href="https://mobile-phone.taobao.com/chanpin/7701f63fdf7c6e3800fdbe445083f88b80c6dbcc318cd4867668b469d57be3fd.html">淘宝 · EMS 微电塑形腰带类目页（12-13 更新）</a> — 679 元 38 人付款链接与竞品同页对比</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>BAFX 本燃<span class="meta">中性偏正 · 中 · 本期 2 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>京东上架 G300 奢选套装（主机 + 灵动带 + 凝胶 ×2），为其首次以套装形态进入京东体系的可见信号，此前渠道以淘宝旗舰店加分销为主。</li>
+          <li>淘宝端维持 600 元（900+ 人付款）、601 元（39 人付款）；分销 202.02 元（7 人付款）；植萃凝露 79.5 元（60 人付款）。</li>
+          <li>卖点包装升级：由单一"45 档"扩为"9 大模式 / 3 档控温 / 45 档力度 / 多重光疗协同 / 主机面板可拆卸"，并挂"冠军推荐"背书；同期出现"奥克斯全燃美塑仪"等名称相近的跟随产品。</li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://item.m.jd.com/product/10231224070104.html">京东 · BAFX G300 奢选套装商品页</a> — 套装构成与新卖点</li>
+          <li><a href="https://mobile-phone.taobao.com/chanpin/7701f63fdf7c6e3800fdbe445083f88b80c6dbcc318cd4867668b469d57be3fd.html">淘宝 · EMS 微电塑形腰带类目页（12-13 更新）</a> — 600/601/202.02 元与凝露价格</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>JOVS 骄予时<span class="meta">中性 · 中低 · 本期 1 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>澳洲官网启动圣诞大促（12-14 时点）：6D 激光 + EMS 抗衰面罩 999 澳元（原 1399）、4D 激光面罩 799（原 1199）、EMS 提拉面罩 219（原 359）、Slimax 899（原 1199）、EMSToning 短裤 349（原 619），标注最高约 55% 折，12-22 前下单保证圣诞前到货，并设"每日 20 份随机惊喜礼"。</li>
+          <li>国内双12 未进入京东美容仪榜前十，国内价格带维持 798—6999 元。</li>
+          <li>11-22 超膜刀跌破 60 天均价见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://au.jovs.com/pages/holiday-sale">JOVS 澳洲官网 · Christmas Sale 2026</a> — 各机型圣诞价与原价、配送承诺</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>飞利浦<span class="meta">中性 · 中低 · 本期 1 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>中国官网肌肤护理线仍以 VisaCare 微晶紧致嫩肤仪为主：SC6240/02 与 SC6220/02 建议零售价 1980 元、双效 SC6250/02 2580 元、替换探头 580 元——技术路线为物理微晶焕肤，而非光疗或射频。</li>
+          <li>12-12 电商侧以"圣诞礼物"场景推眼部按摩仪，券后 216.34 元，价格带与实际成交明显偏低。</li>
+          <li>11-08 进博会头皮养护梳全球首展见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://www.philips.com.cn/c-m-pe/skincare/skin-rejuvenation/all">飞利浦中国官网 · 微晶紧致嫩肤仪产品线</a> — 六款在售与建议零售价</li>
+          <li><a href="https://m.weibo.cn/detail/5375432707017713">微博 · 12-12</a> — 眼部按摩仪券后 216.34 元</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>CLUSTER<span class="meta">中性 · 中低 · 本期 2 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>12-13 淘宝：焕能美塑贴 E9 焕新款 60 档主机 289/299/369 元（369 元链接 89 人付款）；新款 E9 超导焕能 30 档双机头分体 318 元（3 人付款）；常规款仍为 119 元（400+/500+ 人付款）。</li>
+          <li>非授权分销价低至 43.34 元，与官方 369 元相差约 8 倍，为名单内价差最大的一家。</li>
+          <li>产品逻辑由腰腹单品扩到"双机头分体联动"（腰腹 + 手臂/腿部），但仍以档位数量为主卖点。</li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://guangtao.taobao.com/product-1c7421d28c8aae79596ac607703bbbb1e74be6889584eb83143d128c481fee52.html">淘宝逛一逛 · 12-13</a> — E9 系列价格、分体款 318 元、分销 43.34 元</li>
+          <li><a href="https://mobile-phone.taobao.com/chanpin/ce100620d71ae43b57904ddf33da01fb.html">淘宝 · EMS 瘦身仪类目页（12-13 更新）</a> — 369 元 89 人付款、298.75 元 91 人付款</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>伯奢 BOXURY<span class="meta">中性 · 中低 · 本期 1 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>ZOL 美容仪热榜（12-14 时点）TOP1 仍为多功能嫩肤射频仪 HU-9808；ZOL 品牌榜排名 TOP3（前二为美博艺、YA-MAN）。热度稳定但未见新传播动作。</li>
+          <li>未进入京东双12 美容仪榜前十，销售仍依赖榜单与达人短视频。</li>
+          <li>11-30 榜单数据见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://wap.zol.com.cn/top/Cosmetic_instrument/">中关村在线 · 美容仪排行榜（12-14 时点）</a> — 热榜 TOP1 与品牌榜 TOP3</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>NuFACE<span class="meta">中性 · 中低 · 本期 1 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>国内窗口内零动作：无新品、无投放、无投诉、未进任何榜单位次。</li>
+          <li>海外侧仅见二手与比价流通：Poshmark 一台 MINI+ 套件标 106 美元（原价 250）、idealo 英国 MINI 经典套件 173 英镑、Carousell 新加坡一台 MINI 标 18 新元（电池损耗）。二手价深度折价且品牌未介入，反映存量设备退出渠道缺乏官方承接。</li>
+          <li>11 月节日套装与名人内容见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="http://www.shturl.cc/6d1ea3e85f53eaa21685ef0fc4de97c2">Poshmark · 12-13</a> — MINI+ 套件 106 美元</li>
+          <li><a href="https://www.idealo.co.uk/compare/6587598/nuface-mini-facial-toning-device.html">idealo 英国 · 12-13</a> — MINI 套件 173 英镑</li>
+          <li><a href="https://www.carousell.sg/facial-device/q/">Carousell 新加坡 · 12-10</a> — MINI 18 新元与电池损耗说明</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>蓝宝 BLAUPUNKT<span class="meta">中性 · 低 · 本期 1 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>窗口内无品牌新闻、无新品、无投诉；电商在售价格带维持（眼部按摩仪 509—569 元、腰部 EMS 369—499 元、足底 EMS 垫 216—255 元）。</li>
+          <li>产品结构仍以按摩、热敷、EMS 为主，与光疗/射频美容仪榜单无交集。</li>
+          <li>11-29 价格快照见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://zhekou.manmanbuy.com/m/tag/rilimeirongyi">慢慢买 · 12-13 全品类价格快照</a> — 同类按摩与 EMS 价格带对照</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>名塑<span class="meta">中性 · 低 · 本期 0 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>本期无显著动态：公开新闻、投诉平台、电商榜单与类目页均未见新增信息，仅维持既有在售价格。</li>
+          <li>11-22 眼雕仪 272.58 元实付见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://zhekou.manmanbuy.com/m/tag/rilimeirongyi">慢慢买 · 12-13 价格快照</a> — 未检索到本期新增条目</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>科施佳 QuasarMD<span class="meta">中性 · 低 · 本期 0 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>本期无显著动态：ZOL 热榜前十与京东美容仪榜前十均未见其位次，无新品与官方声明。</li>
+          <li>11-30 ZOL 数据（Mask Pro 热度 100、4499 元）见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://wap.zol.com.cn/top/Cosmetic_instrument/">中关村在线 · 美容仪排行榜（12-14 时点）</a> — 未见位次</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="chev">▶</span>索朗特 SOLLOATE<span class="meta">中性 · 低 · 本期 0 条</span></summary>
+      <div class="det">
+        <h4>核心议题</h4>
+        <ul>
+          <li>本期无显著动态：类目页未见新增链接与价格变动，无新闻与投诉。</li>
+          <li>128 元提拉面罩在售见第 4 期。<span class="past">详见 <a href="https://avery9425.github.io/vd-fit-sentiment-2026-11-30/">第 4 期</a></span></li>
+        </ul>
+        <h4>来源</h4>
+        <ul class="src">
+          <li><a href="https://mobile-phone.taobao.com/chanpin/ee98374a147f726da39cca65a0bfff4665bf2b5d3e06535fab4475bd175b9d1a.html">淘宝 · EMS 腰带类目页（12-14 更新）</a> — 未见新增条目</li>
+        </ul>
+      </div>
+    </details>
+
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="no">04</span>品类与功能交叉观察</div>
+    <div class="cat-grid">
+      <div class="cat"><h4>EMS 腰腹美塑仪：付款集中在中低价段</h4><p>本期单链接付款数排序为：VD FIT 679 元（2000+）＞ Leboole 187 元（500—1000+）＞ BAFX 600 元（900+）＞ 奥克斯 248.75 元（1000+）＞ CLUSTER 119 元（500+）＞ CLUSTER 369 元（89 人）。高价段 OMR 1899 元与极光 T10 499 元并存。结论：300 元以下靠货架铺量，600—700 元段靠单品力突破，1800 元以上必须有独立技术叙事，中间价位最容易被双向挤压。</p></div>
+      <div class="cat"><h4>高端机进入"租赁化"阶段</h4><p>本期首次成规模出现第三方"出租/免押出租"链接，集中在金茉（4R 胶原机、G20E、AI 眼综合仪、W10）与极萌（黄金炮、大熨斗"非新品优"）。这既说明 3000—10000 元机型的支付门槛已超出目标人群意愿，也意味着体验、消毒、安全与售后责任被转交给无资质第三方。品牌若不做官方租赁或以旧换新，这部分用户既不会成为首购客户，也不受品牌保护。</p></div>
+      <div class="cat"><h4>授权与版本管理的三类漏洞</h4><p>Ulike 京东发英版机（国内无售后、插头不适用）、极萌与金茉淘宝官翻"非新品优"泛滥、CLUSTER 分销 43.34 元对官方 369 元（差 8 倍）、BAFX 分销 202 元对官方 600 元（差 3 倍）。四家的共同问题是"版本 / 授权 / 售后主体"三项未在详情页首屏说清，最终都以品牌声誉承担差价与纠纷。</p></div>
+      <div class="cat"><h4>光疗面罩仍是榜单主战场</h4><p>双12 京东榜前十有五家以面罩或大排灯为主推（雅萌超光面罩、CURRENTBODY 红光面罩、金茉 AI 水光仪、SEAYEO 大排灯 Max、AMIRO L3 面罩）。价格从 AMIRO 直播到手 1299 元到 JOVS 6D 6999 元，跨 5 倍。头部把"免手持 + 时长承诺"做成标配，差异化正在从光种数量转向佩戴舒适度与使用依从性。</p></div>
+      <div class="cat"><h4>外部市场：规模与注意力反向</h4><p>韩国 1—9 月家用美容仪出口 1.7281 亿美元、同比 +45.2%，九个月超去年全年，Q3 +72.5%；Euromonitor 预计全球市场 2030 年达 45 万亿韩元（2024 年约 7 万亿，年均约 36%）。但同期 Naver 搜索指数同比腰斩。新增量来自海外货架与医美机构的家庭延伸产品（12-01 韩国化妆品品牌 Missha 推出首款家用射频仪、APR 推出医疗级设备），而非社交话题。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="no">05</span>新兴品牌观察</div>
+    <div class="card">
+      <table>
+        <tr><th>品牌</th><th>本期信号</th><th>状态</th></tr>
+        <tr><td><b>CURRENTBODY</b></td><td>京东美容仪榜 TOP3（另一榜 TOP7）；第三代红蓝光面罩 2999 元，京东自营（12-13）</td><td>持续观察（观察池，位次持续靠前）</td></tr>
+        <tr><td><b>半岛</b></td><td>京东美容仪品牌榜 TOP5，小超炮超声炮礼盒为主推（12-14）</td><td>持续观察</td></tr>
+        <tr><td><b>海尔 Haier</b></td><td>M1Ultra 2 代进京东榜 TOP5/TOP8，家电品牌切入家用美容仪</td><td>持续观察</td></tr>
+        <tr><td><b>轻成</b></td><td>黄金炮二代（钟丽缇同款）京东榜 TOP9，超声美容仪类目（12-14）</td><td>持续观察</td></tr>
+        <tr><td><b>MARY FAIRY 玛丽仙</b></td><td>Pro6 童颜机进京东榜 TOP10（12-14）</td><td>持续观察</td></tr>
+        <tr><td><b>MESMOOTH 慕苏</b></td><td>京东榜 TOP8，C1 系列 732.2 元；超声炮 5199 元多价位（12-13）</td><td>持续观察（观察池）</td></tr>
+        <tr><td><b>Silk'n 丝可</b></td><td>京东榜 TOP10，光雕提拉面罩为主推（12-14）</td><td>持续观察</td></tr>
+        <tr><td><b>Leboole</b></td><td>EMS 腰带 187 元、单链接 500—1000+ 人付款；另有 208—288 元档（12-14）</td><td>持续观察</td></tr>
+        <tr><td><b>CLASSYS SHURINK HOME</b></td><td>12-07 披露日本 Qoo10 大促期间 X 相关曝光 847 万次；9 月起三度登顶该平台美容类排名</td><td>持续观察（海外样本）</td></tr>
+        <tr><td><b>SALONIA（I-ne）</b></td><td>12-10 笔型美颜器累计出货 20 万支、达计划 770%，入选日经 MJ 2026 热销商品番付</td><td>持续观察（海外样本）</td></tr>
+      </table>
+      <div class="note">本期京东榜前十出现四家此前未纳入监测的品牌（半岛、海尔、轻成、MARY FAIRY），但均未同时满足"声量高 + 榜单前五 + 与品类强相关且持续"三项，故暂不触发当期纳入，下期复核。</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="no">05</span>市场活跃度低品牌（保持监测）</div>
+    <div class="card">
+      <p style="font-size:14px;">本期无新增事件、仅维持既有在售价或榜单静态位次的品牌：名塑（连续 2 期）、科施佳 QuasarMD（连续 3 期）、索朗特 SOLLOATE（连续 3 期）。三家均保留分述条目与来源以免断链；按规则，连续 3 期无监测意义者在再下一期移出固定名单并转入本板块低成本扫描，科施佳与索朗特已进入该窗口，将在第 6 期评估是否移出。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="no">06</span>舆情建议（第三方视角）</div>
+    <div class="card">
+      <div class="findings">
+        <div class="finding risk"><b>回复率不等于解决率</b><span>本期最值得记录的不是新投诉，而是旧投诉的状态：初普三条 11 月投诉满一个月仍"处理中"；觅光一起 10 月投诉因商家 30 日未再处理被系统自动置为"已完成"；SKG 四条中只有一条走完完整闭环。平台上的"已完成"三个字正在失去含义，而对品牌而言，未闭环个案会以截图形式长期留在搜索页。建议把"结案时长"而非"回复率"作为客服核心指标。</span></div>
+        <div class="finding risk"><b>授权链失守的代价最终记在品牌账上</b><span>英版机无国内售后、官翻以"非新品优"名义在平台流通、分销价与官方价差 3—8 倍，这三类问题的直接受害者都是付了正价的首购用户。可执行动作很具体：详情页首屏固定标注版本、授权主体与售后承接方；对跨区版本单独设置不可售；对官方翻新设立独立 SKU 与保修口径，与新品区隔。</span></div>
+        <div class="finding pos"><b>功效叙事正在从"档位"转向"指标"</b><span>同一品类里，一家公开了 SGS 28 天真人实测（腰围、皮肤弹性、紧致度）与二类医疗器械经营备案，另一家仍在主图堆"45 档/60 档/9 大模式"。当参数失去区分度，第三方检测数据与禁忌人群说明反而成为可信度来源。对同赛道品牌，这类可核验内容的生产成本远低于一次投放，但沉淀周期更长。</span></div>
+        <div class="finding"><b>高端机的租赁化需要官方接住</b><span>数千至近万元机型出现规模化第三方出租，说明价格门槛已经拦住了真实需求，而不是拦住了需求本身。与其让无资质第三方承担体验与安全责任，不如由品牌提供官方租赁、以旧换新或分期，把已存在的使用需求转成可控的客户关系。</span></div>
+        <div class="finding"><b>品类进入"货架驱动"阶段</b><span>出口增长 45.2% 与搜索指数腰斩同时发生，意味着增量来自货架、渠道与医美机构的家庭延伸，而非社交话题。相应地，资源应从制造话题转向守住搜索位、榜单位与核心 SKU 的到手价一致性——后者恰是本期价差问题暴露最集中的地方。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="no">07</span>方法与来源说明</div>
+    <div class="card">
+      <ul style="padding-left:20px; font-size:13px;">
+        <li><b>监测窗口</b>：2026-12-01 至 2026-12-14（近 14 天）。早于窗口但与本期判断相关的事件已在条目中标明日期并注"背景/补录"。</li>
+        <li><b>渠道</b>：公开新闻与行业网站（新浪、搜狐、凤凰、亿邦、Seoul Economic Daily、CNET Japan、连合 Infomax）、投诉平台（黑猫投诉）、电商榜单与类目页（京东品牌榜、淘宝类目页、慢慢买比价）、第三方榜单（中关村在线）、品牌官网与海外公开页（YA-MAN、JOVS、NuFACE、Philips、GEMO、VD FIT、尚普咨询）。</li>
+        <li><b>往期去重</b>：同一事件无新进展仅一句带过并标注「详见第 4 期」，有新进展只写增量，同品牌新事件完整报道。</li>
+        <li><b>口径变更</b>：双12 榜单位次统一采用 12-14 京东"美容仪家用品牌排行榜"时点口径，同一品牌在不同子榜（美容仪品牌榜 / 美容仪家用品牌榜）位次不一致时已并列注明；韩国市场数据分别来自 12-11 出口统计与 12-12 搜索指数报道，两者统计对象不同，不可直接相减比较。</li>
+        <li><b>局限</b>：公开信息形成的概览级画像，非全量平台统计；声量分级为示意性判断；销量、评分、价格随检索时点变动；投诉内容均为"据投诉人自述"，不代表事实认定；榜单为平台算法排序，位次每日更新。</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">
+    BRAND REPUTATION &amp; SENTIMENT REVIEW · VD FIT 产品团队<br>
+    Where Beauty Flows Freely · VD FIT
+  </div>
+
+</div>
+</body>
+</html>
